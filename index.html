@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="description" content="Seguimiento del tríptico de inglés de Emma">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <title>Emma's English Project Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+    <header class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white shadow-md">
+        <div class="max-w-4xl mx-auto px-4 py-6 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <span class="bg-blue-500/30 text-blue-100 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-blue-400/20">
+                        5° Año Básico B · Asignatura de Inglés
+                    </span>
+                    <h1 class="text-xl sm:text-2xl font-black mt-2 tracking-tight">
+                        Tríptico de Inglés: Countries and Nationalities
+                    </h1>
+                    <p class="text-blue-100/80 text-sm mt-1">
+                        Profesora: Miss Carolina Inzunza | Ponderación: <strong class="text-white">40% de la nota final</strong>
+                    </p>
+                </div>
+                
+                <div class="flex flex-col gap-3">
+                <div class="bg-white/10 p-4 rounded-xl backdrop-blur-sm border border-white/10 min-w-[200px]">
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                        <span>PROGRESO DEL PROYECTO</span>
+                        <span id="progress-text">0%</span>
+                    </div>
+                    <div class="w-full bg-black/20 h-2.5 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="bg-emerald-400 h-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                    </div>
+                    <div class="text-[11px] text-blue-200 mt-1.5 text-right font-medium">
+                        <span id="completed-count">0</span> de 25 tareas hechas
+                    </div>
+                </div>
+                <button id="install-button" class="hidden bg-white text-blue-700 font-black text-xs px-4 py-2 rounded-xl shadow-sm border border-blue-100 hover:bg-blue-50 transition">
+                    <i class="fa-solid fa-mobile-screen-button"></i> Instalar app
+                </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8 sm:px-6 space-y-6">
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 md:col-span-1 flex flex-col justify-between">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                        <i class="fa-solid fa-earth-americas text-blue-500"></i> País bajo estudio
+                    </label>
+                    <input 
+                        type="text" 
+                        id="country-input"
+                        placeholder="Ej: Canadá, Japón, Francia..." 
+                        class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold text-slate-700 bg-slate-50"
+                    />
+                    <p class="text-[11px] text-slate-400 mt-1.5">
+                        Escribe el país que eligió Emma para hacer el seguimiento.
+                    </p>
+                </div>
+                <div id="country-badge" class="mt-4 p-2 bg-blue-50 text-blue-700 rounded-lg text-xs font-bold text-center border border-blue-100 hidden">
+                    ¡Destino: <span id="badge-name"></span>! ✈️
+                </div>
+            </div>
+
+            <div class="bg-amber-50 p-5 rounded-2xl shadow-sm border border-amber-200 md:col-span-2 flex items-start gap-4">
+                <div class="p-2 bg-amber-500 text-white rounded-xl shadow-sm shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-amber-900 uppercase tracking-wide mb-1.5">Reglas de Oro del Proyecto</h3>
+                    <ul class="space-y-1.5 text-xs text-amber-800 font-medium">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-amber-600 rounded-full shrink-0"></span>
+                            *EL único país que NO SE trabajará es CHILE.
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-amber-600 rounded-full shrink-0"></span>
+                            La información debe ser escrita estrictamente EN INGLÉS.
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-amber-600 rounded-full shrink-0"></span>
+                            Si no cuentas con impresora, se puede dibujar y traer para recortar.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3 pt-4">
+            <div class="flex-1 h-px bg-slate-200"></div>
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Cronograma por Etapas</span>
+            <div class="flex-1 h-px bg-slate-200"></div>
+        </div>
+
+        <div class="space-y-6">
+            
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 phase-card" id="card-phase1">
+                <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-50/50 rounded-t-2xl">
+                    <div class="flex items-start gap-3">
+                        <div class="p-2.5 bg-blue-50 text-blue-600 rounded-xl icon-box"><i class="fa-solid fa-calendar-days text-lg"></i></div>
+                        <div>
+                            <span class="text-xs font-black px-2 py-0.5 rounded-md bg-white border shadow-sm text-slate-600">Miércoles 20/05</span>
+                            <h3 class="text-base font-bold text-slate-800 mt-1">Etapa 1: Investigación y Borrador Inicial</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Traer información escrita EN INGLÉS sobre el país elegido.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <span class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Requisitos obligatorios:</span>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p1_1"> <span>Ubicación del país (Location).</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p1_2"> <span>Nombre de 2 monumentos o lugares importantes.</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p1_3"> <span>Lenguaje oficial (Official language).</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p1_4"> <span>Nombre de un personaje / actor / actriz famosa.</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p1_5"> <span>Cantante o banda famosa.</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p1_6"> <span>Moneda (Currency).</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p1_7"> <span>Plato típico (Typical dish).</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p1_8"> <span>Animal nacional.</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p1_9"> <span>Completar borrador del tríptico en clases.</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p1_10"> <span>Entregar borrador a profesora para revisión.</span></label>
+                    </div>
+                    <div class="flex flex-col bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <span class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2"><i class="fa-solid fa-pen-to-square"></i> Borrador de textos (Inglés):</span>
+                        <textarea id="note-phase1" oninput="syncData()" placeholder="Escribe aquí las frases en inglés para ensayar la ortografía..." class="w-full flex-1 min-h-[150px] p-3 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-slate-600 resize-none"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 phase-card" id="card-phase2">
+                <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-50/50 rounded-t-2xl">
+                    <div class="flex items-start gap-3">
+                        <div class="p-2.5 bg-blue-50 text-blue-600 rounded-xl icon-box"><i class="fa-solid fa-user-check text-lg"></i></div>
+                        <div>
+                            <span class="text-xs font-black px-2 py-0.5 rounded-md bg-white border shadow-sm text-slate-600">Miércoles 27/05</span>
+                            <h3 class="text-base font-bold text-slate-800 mt-1">Etapa 2: Revisión de Errores</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Asegurar que toda la información esté correcta con la Miss.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <span class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Pasos de esta clase:</span>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p2_1"> <span>Completar borrador del tríptico si aún no ha terminado.</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p2_2"> <span>Revisión por parte de la profesora para evitar errores en el trabajo final.</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p2_3"> <span>Entregar borrador a profesora para revisión final.</span></label>
+                    </div>
+                    <div class="flex flex-col bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <span class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2"><i class="fa-solid fa-comment-dots"></i> Notas de correcciones de la Miss:</span>
+                        <textarea id="note-phase2" oninput="syncData()" placeholder="Anota aquí lo que Miss Carolina pida cambiar o mejorar..." class="w-full flex-1 min-h-[100px] p-3 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-slate-600 resize-none"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 phase-card" id="card-phase3">
+                <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-50/50 rounded-t-2xl">
+                    <div class="flex items-start gap-3">
+                        <div class="p-2.5 bg-blue-50 text-blue-600 rounded-xl icon-box"><i class="fa-solid fa-image text-lg"></i></div>
+                        <div>
+                            <span class="text-xs font-black px-2 py-0.5 rounded-md bg-white border shadow-sm text-slate-600">Jueves 28/05</span>
+                            <h3 class="text-base font-bold text-slate-800 mt-1">Etapa 3: Recopilación de Imágenes</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Traer las imágenes solicitadas listas para recortar y pegar.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <span class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Checklist de Imágenes requeridas:</span>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p3_1"> <span>Imágen del Mapa del país.</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p3_2"> <span>Imágen de los 2 monumentos o lugares importantes.</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p3_3"> <span>Imágen de Personaje, actriz o actor famoso.</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p3_4"> <span>Imágen del Cantante o banda.</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p3_5"> <span>Imágen de la Moneda.</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p3_6"> <span>Imágen del Plato típico.</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p3_7"> <span>Imágen del Animal Nacional.</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p3_8"> <span>Imágen de la Bandera.</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p3_9"> <span>Completar tríptico final con la información ya corregida.</span></label>
+                    </div>
+                    <div class="flex flex-col bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <span class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2"><i class="fa-solid fa-print"></i> Estado de impresión:</span>
+                        <textarea id="note-phase3" oninput="syncData()" placeholder="¿Falta imprimir algo o Emma lo va a dibujar a mano? Anótalo aquí..." class="w-full flex-1 min-h-[120px] p-3 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-slate-600 resize-none"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 phase-card" id="card-phase4">
+                <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-50/50 rounded-t-2xl">
+                    <div class="flex items-start gap-3">
+                        <div class="p-2.5 bg-blue-50 text-blue-600 rounded-xl icon-box"><i class="fa-solid fa-graduation-cap text-lg"></i></div>
+                        <div>
+                            <span class="text-xs font-black px-2 py-0.5 rounded-md bg-white border shadow-sm text-slate-600">Miércoles 03/06</span>
+                            <h3 class="text-base font-bold text-slate-800 mt-1">Etapa 4: Montaje y Entrega Final</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Última sesión en clases para armar, revisar y entregar.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <span class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Remate final:</span>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p4_1"> <span>Completar información que falta en el formato limpio.</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p4_2"> <span>Pegar imágenes finales en el tríptico.</span></label>
+                        <label class="task-item"><input type="checkbox" onchange="syncData()" data-id="p4_3"> <span>¡Entregar tríptico definitivo terminado a la Miss!</span></label>
+                    </div>
+                    <div class="flex flex-col bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <span class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2"><i class="fa-solid fa-star"></i> Calificación / Notas adicionales:</span>
+                        <textarea id="note-phase4" oninput="syncData()" placeholder="Registra comentarios finales del proyecto aquí..." class="w-full flex-1 min-h-[100px] p-3 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-slate-600 resize-none"></textarea>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="text-center pt-6 pb-12 border-t border-slate-200">
+            <p class="text-xs text-slate-400 font-medium">
+                <i class="fa-solid fa-floppy-disk"></i> Los datos se guardan automáticamente en este dispositivo. También funciona como PWA instalable.
+            </p>
+            <p class="text-xs font-bold text-blue-500 mt-2">
+                ¡Éxito total en el proyecto escolar de Emma! ✨
+            </p>
+        </footer>
+
+    </main>
+
+    <style>
+        .task-item {
+            display: flex;
+            align-items: start;
+            gap: 0.75rem;
+            padding: 0.65rem;
+            border-radius: 0.75rem;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            background: white;
+            user-select: none;
+        }
+        .task-item:hover { border-color: #cbd5e1; }
+        .task-item input[type="checkbox"] {
+            margin-top: 0.15rem;
+            width: 1.1rem;
+            height: 1.1rem;
+            accent-color: #10b981;
+            cursor: pointer;
+        }
+        .task-item.completed {
+            background-color: rgba(240, 253, 244, 0.5);
+            border-color: #bbf7d0;
+            color: #64748b;
+            text-decoration: line-through;
+        }
+        .phase-card.all-done {
+            border-color: #bbf7d0;
+            background-color: rgba(240, 253, 244, 0.1);
+        }
+        .phase-card.all-done .icon-box {
+            background-color: #10b981;
+            color: white;
+        }
+    </style>
+
+    <script>
+        const STORAGE_KEY = 'emma_english_project_tracker_v1';
+        const totalInputs = document.querySelectorAll('input[type="checkbox"]').length;
+
+        function collectData() {
+            const dataToSave = { checkboxes: {}, notes: {}, country: '' };
+
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                const id = cb.getAttribute('data-id');
+                dataToSave.checkboxes[id] = cb.checked;
+            });
+
+            document.querySelectorAll('textarea[id^="note-phase"]').forEach(txt => {
+                dataToSave.notes[txt.id] = txt.value;
+            });
+
+            const countryInput = document.getElementById('country-input');
+            dataToSave.country = countryInput ? countryInput.value : '';
+
+            return dataToSave;
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+            } catch (error) {
+                console.error('No se pudo guardar el avance:', error);
+            }
+        }
+
+        function updateVisualState() {
+            let completed = 0;
+
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                const label = cb.closest('.task-item');
+                if (cb.checked) {
+                    completed++;
+                    label?.classList.add('completed');
+                } else {
+                    label?.classList.remove('completed');
+                }
+            });
+
+            const percentage = totalInputs > 0 ? Math.round((completed / totalInputs) * 100) : 0;
+
+            document.getElementById('progress-text').textContent = percentage + '%';
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('completed-count').textContent = completed;
+
+            // Actualizar texto total por si en el futuro agregas o quitas tareas.
+            const countLine = document.getElementById('completed-count')?.parentElement;
+            if (countLine) {
+                countLine.innerHTML = `<span id="completed-count">${completed}</span> de ${totalInputs} tareas hechas`;
+            }
+
+            document.querySelectorAll('.phase-card').forEach(card => {
+                const checks = card.querySelectorAll('input[type="checkbox"]');
+                const done = card.querySelectorAll('input[type="checkbox"]:checked');
+                if (checks.length > 0 && checks.length === done.length) {
+                    card.classList.add('all-done');
+                } else {
+                    card.classList.remove('all-done');
+                }
+            });
+
+            const countryInput = document.getElementById('country-input');
+            const countryBadge = document.getElementById('country-badge');
+            const badgeName = document.getElementById('badge-name');
+            const country = countryInput?.value.trim() || '';
+
+            if (country) {
+                badgeName.textContent = country;
+                countryBadge.classList.remove('hidden');
+            } else {
+                badgeName.textContent = '';
+                countryBadge.classList.add('hidden');
+            }
+        }
+
+        function syncData() {
+            updateVisualState();
+            saveData();
+        }
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    updateVisualState();
+                    return;
+                }
+
+                const saved = JSON.parse(raw);
+
+                document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                    const id = cb.getAttribute('data-id');
+                    cb.checked = Boolean(saved.checkboxes?.[id]);
+                });
+
+                document.querySelectorAll('textarea[id^="note-phase"]').forEach(txt => {
+                    txt.value = saved.notes?.[txt.id] || '';
+                });
+
+                const countryInput = document.getElementById('country-input');
+                if (countryInput) countryInput.value = saved.country || '';
+
+                updateVisualState();
+            } catch (error) {
+                console.error('No se pudo cargar el avance guardado:', error);
+                updateVisualState();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                cb.addEventListener('change', syncData);
+            });
+
+            document.querySelectorAll('textarea[id^="note-phase"]').forEach(txt => {
+                txt.addEventListener('input', syncData);
+            });
+
+            const countryInput = document.getElementById('country-input');
+            if (countryInput) countryInput.addEventListener('input', syncData);
+        });
+
+        let deferredInstallPrompt = null;
+
+        window.addEventListener('beforeinstallprompt', (event) => {
+            event.preventDefault();
+            deferredInstallPrompt = event;
+            const installButton = document.getElementById('install-button');
+            if (installButton) installButton.classList.remove('hidden');
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const installButton = document.getElementById('install-button');
+            if (installButton) {
+                installButton.addEventListener('click', async () => {
+                    if (!deferredInstallPrompt) {
+                        alert('Si no aparece la instalación automática, usa el menú ⋮ de Chrome y elige "Agregar a pantalla principal".');
+                        return;
+                    }
+                    deferredInstallPrompt.prompt();
+                    await deferredInstallPrompt.userChoice;
+                    deferredInstallPrompt = null;
+                    installButton.classList.add('hidden');
+                });
+            }
+        });
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .catch(error => console.log('Service Worker no registrado:', error));
+            });
+        }
+
+    </script>
+</body>
+</html>
